@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kacheri privacy policy</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1c2740; background: #f3eee4; }
+    h1, h2 { font-weight: 500; }
+    code { font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <h1>Kacheri privacy policy</h1>
+  <p>Effective date: 14 December 2026. This policy covers version 1.0.0 and later.</p>
+  <p>Kacheri is a private chat app for Android, package <code>com.kacheri.chat</code>. You sign in with your phone number. Messages are sealed on the phones. The relay cannot read them.</p>
+
+  <h2>Account</h2>
+  <p>Sign-in uses Firebase Phone Authentication, which is a Google service. Google receives the phone number to send the code. Kacheri does not read your SMS inbox. After the code is accepted, the relay stores an account: the phone number, the name you enter, an optional profile photo, a public key, a device id, a session hash, and the time you were last seen. A push token is stored on that account so a closed phone can be woken. The wake contains no message text.</p>
+  <p>One phone can be signed in for a number at a time. Signing in on another phone replaces the session, needs a new code, and drops sealed boxes that were still waiting. Sign-out ends the session on this phone. The account row remains so you can sign in again. The app does not offer a separate control that deletes the account row from the relay.</p>
+
+  <h2>Messages and calls</h2>
+  <p>Text, photos, voice notes, documents, polls, contacts, places, and scheduled calls are sealed before they leave the phone. The relay holds each sealed box only until the other phone accepts it, then deletes that box. It does not keep a message history, a call history, or a privacy settings table. It can see who is talking to whom and when, because it has to deliver the box. It cannot read the contents.</p>
+  <p>This sealing is not the Signal double ratchet. A later leak of the recipient identity key can open old boxes that were sealed to that key and are still on a phone.</p>
+  <p>Chats, the call log, reactions, blocked numbers, disappearing-message timers, and a status post live in an encrypted store on the phone. A status can be opened for 24 hours by people you already chat with. The relay deletes the sealed status box after delivery. Each phone deletes its own disappearing messages. An older install that does not understand the timer can keep its copy.</p>
+  <p>Voice and video calls connect between the phones. The relay only passes sealed call signals. A call starts when someone taps call. A reminder is a notification on this phone and does not place the call.</p>
+
+  <h2>Phone book, camera, microphone, and location</h2>
+  <p>The phone book is read only when you open contacts, share a contact, or add a person. It is not stored on the relay. To show who has signed in, the app sends those numbers to the relay and the relay answers which ones have accounts. That request is not saved. Invite opens your Messages app with a note. The note is not sent until you send it yourself. Kacheri does not write your address book. Saving a contact opens the phone's own Contacts app.</p>
+  <p>The camera is used when you take a photo or join a video call. The microphone is used when you record a voice note or join a call. A place is read only when you choose to share it, and it is sealed inside the message. A live place updates only while Kacheri stays open, for the time you pick. Coarse location may be used on the phone to suggest a calling code. It is not sent to the relay.</p>
+
+  <h2>Backup and lock</h2>
+  <p>An encrypted backup is a file you save on this phone with a passphrase. The relay never sees that file. The backup does not include the identity key or the session token. A new phone still needs a code. An optional PIN is checked on this phone before chats open. The PIN is not sent to the relay.</p>
+
+  <h2>What this app does not do</h2>
+  <p>Kacheri does not show ads and does not use an advertising identifier. It does not include analytics or crash reporting. It does not sell personal information. The connection address is used only to slow repeated sign-in attempts. It is not kept as a location history.</p>
+
+  <h2>Children</h2>
+  <p>Kacheri is not directed at children under 13, and it does not knowingly collect personal information from children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new text will be published at this same page and the effective date above will change.</p>
+
+  <h2>Contact</h2>
+  <p>Privacy questions about Kacheri can be sent to the email address shown on the Google Play listing for this app.</p>
+</body>
+</html>
